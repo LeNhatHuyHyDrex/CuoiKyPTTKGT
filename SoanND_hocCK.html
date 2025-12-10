@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Phân Tích Thiết Kế Giải Thuật - Chi Tiết</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Highlight.js cho code highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration - Sửa lỗi hiển thị công thức -->
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <!-- MathJax cho công thức toán học -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        code { font-family: 'Fira Code', monospace; }
+        .sidebar { height: 100vh; position: sticky; top: 0; overflow-y: auto; background-color: #1e293b; color: white; }
+        .sidebar a { color: #cbd5e1; transition: all 0.2s; }
+        .sidebar a:hover, .sidebar a.active { color: #60a5fa; background-color: #334155; padding-left: 1rem; border-left: 4px solid #60a5fa; }
+        h1, h2, h3, h4 { color: #0f172a; }
+        h2 { border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem; margin-top: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; font-weight: 600; }
+        .card { background: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0; }
+        .concept-box { background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem; margin-bottom: 1.5rem; border-radius: 0.25rem; }
+        .step-list { list-style: none; counter-reset: step-counter; }
+        .step-list li { counter-increment: step-counter; position: relative; padding-left: 2.5rem; margin-bottom: 0.75rem; }
+        .step-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 0; background: #3b82f6; color: white; width: 1.75rem; height: 1.75rem; border-radius: 50%; text-align: center; line-height: 1.75rem; font-weight: bold; font-size: 0.875rem; }
+        pre { border-radius: 0.5rem; margin-top: 0.5rem; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body>
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar w-full md:w-64 flex-shrink-0 hidden md:block shadow-xl z-10">
+            <div class="p-6">
+                <h1 class="text-xl font-bold mb-8 text-blue-400 border-b border-gray-700 pb-4">GiaiThuat.Review</h1>
+                <ul class="space-y-2 text-sm font-medium">
+                    <li><a href="#gioi-thieu" class="block py-2 px-3 rounded">Giới thiệu & Độ phức tạp</a></li>
+                    <li><a href="#de-quy" class="block py-2 px-3 rounded">1. Đệ Quy</a></li>
+                    <li><a href="#quy-hoach-dong" class="block py-2 px-3 rounded">2. Quy Hoạch Động</a></li>
+                    <li><a href="#tham-lam" class="block py-2 px-3 rounded">3. Tham Lam</a></li>
+                    <li><a href="#quay-lui" class="block py-2 px-3 rounded">4. Quay Lui</a></li>
+                    <li><a href="#chia-de-tri" class="block py-2 px-3 rounded">5. Chia Để Trị</a></li>
+                    <li><a href="#tong-hop" class="block py-2 px-3 rounded text-yellow-400 font-bold">Tổng Hợp & So Sánh</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden bg-slate-900 text-white p-4 sticky top-0 z-50 flex justify-between items-center shadow-md">
+            <h1 class="text-lg font-bold">Ôn Tập Giải Thuật</h1>
+            <button onclick="document.querySelector('.sidebar').classList.toggle('hidden')" class="text-blue-400 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 lg:p-12 max-w-6xl mx-auto w-full">
+            
+            <!-- Header -->
+            <div class="mb-12 border-b border-gray-200 pb-8">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">Tài Liệu Ôn Tập Phân Tích Thiết Kế Giải Thuật</h1>
+                <p class="text-lg text-slate-600">Tổng hợp lý thuyết chuẩn theo slide thầy cô, mã giả và code minh họa chi tiết.</p>
+            </div>
+
+            <!-- 0. GIOI THIEU -->
+            <section id="gioi-thieu" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-gray-500">
+                    <h2 class="text-2xl font-bold text-gray-700 mt-0">Khái Niệm Cơ Bản & Độ Phức Tạp</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Thuật toán là gì?</h3>
+                            <p class="text-gray-600 mb-4">Là một dãy xác định các thao tác cơ bản áp dụng trên dữ liệu vào nhằm đạt được giải pháp cho một vấn đề.</p>
+                            
+                            <h3 class="text-lg font-semibold text-gray-800">5 Tính chất của thuật toán:</h3>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                <li><strong>Tính chính xác (Correctness):</strong> Phải cho kết quả đúng.</li>
+                                <li><strong>Tính rõ ràng (Definiteness):</strong> Các bước không gây nhầm lẫn.</li>
+                                <li><strong>Tính tổng quát (Generality):</strong> Áp dụng được cho mọi trường hợp của bài toán.</li>
+                                <li><strong>Tính hữu hạn (Finiteness):</strong> Phải dừng sau một số bước xác định.</li>
+                                <li><strong>Tính hiệu quả (Efficiency):</strong> Tối ưu về thời gian và không gian nhớ.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Độ phức tạp (Big O)</h3>
+                            <p class="text-gray-600 mb-2">Đánh giá hiệu suất thuật toán khi kích thước đầu vào ($n$) tăng lên.</p>
+                            <table class="w-full text-sm text-left text-gray-600 border border-gray-200 rounded-lg overflow-hidden">
+                                <thead class="bg-gray-100 text-gray-700 font-bold">
+                                    <tr><th class="p-2 border-b">Ký hiệu</th><th class="p-2 border-b">Tên gọi</th><th class="p-2 border-b">Ví dụ</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b"><td class="p-2 font-mono text-green-600">O(1)</td><td class="p-2">Hằng số</td><td class="p-2">Truy cập mảng</td></tr>
+                                    <tr class="border-b"><td class="p-2 font-mono text-green-600">O(log n)</td><td class="p-2">Logarithmic</td><td class="p-2">Binary Search</td></tr>
+                                    <tr class="border-b"><td class="p-2 font-mono text-blue-600">O(n)</td><td class="p-2">Tuyến tính</td><td class="p-2">Duyệt mảng</td></tr>
+                                    <tr class="border-b"><td class="p-2 font-mono text-yellow-600">O(n log n)</td><td class="p-2">Linearithmic</td><td class="p-2">Merge/Quick Sort</td></tr>
+                                    <tr class="border-b"><td class="p-2 font-mono text-orange-600">O(n^2)</td><td class="p-2">Bình phương</td><td class="p-2">Bubble Sort</td></tr>
+                                    <tr><td class="p-2 font-mono text-red-600">O(2^n)</td><td class="p-2">Hàm mũ</td><td class="p-2">Fibonacci đệ quy</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. DE QUY -->
+            <section id="de-quy" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-blue-500">
+                    <h2 class="text-2xl font-bold text-blue-600 mt-0">1. Đệ Quy (Recursion)</h2>
+                    
+                    <div class="concept-box">
+                        <h3 class="mt-0 text-blue-800">Khái niệm & Nguyên tắc (Theo slide 3-DeQuy)</h3>
+                        <p><strong>Khái niệm:</strong> Thuật toán được gọi là đệ quy khi nó được xây dựng dựa trên chính nó. Để giải quyết vấn đề đặt ra, thuật toán gọi lại chính nó để giải quyết các vấn đề con có kích thước nhỏ hơn.</p>
+                        <p class="mt-2"><strong>Nguyên tắc hoạt động:</strong></p>
+                        <ul class="list-disc pl-5 mt-1">
+                            <li>Chúng ta cần có một số trường hợp mà giải pháp xác định – <strong>« trường hợp đơn giản »</strong>: các trường hợp dừng của đệ quy.</li>
+                            <li>Một cách để chuyển từ một <strong>« trường hợp phức tạp »</strong> thành <strong>« trường hợp đơn giản »</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ví dụ 1 -->
+                    <div class="mb-10 p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 1: Dãy Fibonacci</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Tính số Fibonacci thứ $n$, biết $F_0=1, F_1=1, F_n = F_{n-1} + F_{n-2}$.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li><strong>Kiểm tra điều kiện dừng:</strong> Nếu $n = 0$ hoặc $n = 1$, trả về $1$.</li>
+                                    <li><strong>Bước đệ quy:</strong> Nếu $n > 1$, gọi hàm tính $F(n-1)$ và $F(n-2)$.</li>
+                                    <li><strong>Kết hợp:</strong> Cộng kết quả hai lời gọi trên và trả về.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">function fib (n)
+    if ((n=0) or (n=1)) then fib = 1
+    else fib = fib(n-1) + fib(n-2)
+    endif
+end</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def fib(n):
+    # Truong hop co so
+    if n == 0 or n == 1:
+        return 1
+    # Buoc de quy
+    return fib(n - 1) + fib(n - 2)
+
+# Kiem tra
+print(fib(10)) # Output: 89 (theo dinh nghia F0=1, F1=1)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví dụ 2 -->
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 2: Tháp Hà Nội (Tower of Hanoi)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Chuyển $n$ đĩa từ cọc Nguồn (A) sang cọc Đích (C), dùng cọc Trung gian (B). Quy tắc: Mỗi lần chỉ chuyển 1 đĩa, đĩa to không được nằm trên đĩa nhỏ.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li><strong>Điều kiện dừng:</strong> Nếu $n=1$, chuyển đĩa lớn từ cọc A sang cọc C.</li>
+                                    <li><strong>Bước 1:</strong> Chuyển $n-1$ đĩa nhỏ hơn từ cọc A sang cọc B (dùng C làm trung gian).</li>
+                                    <li><strong>Bước 2:</strong> Chuyển đĩa lớn nhất (đĩa thứ $n$) từ A sang C.</li>
+                                    <li><strong>Bước 3:</strong> Chuyển $n-1$ đĩa nhỏ hơn từ cọc B sang cọc C (dùng A làm trung gian).</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">Hanoi(n, A, B, C)
+begin
+    if (n=1) then chuyển đĩa lớn từ A sang C
+    else 
+        Hanoi(n-1, A, C, B)
+        chuyển đĩa lớn từ A sang C
+        Hanoi(n-1, B, A, C)
+    endif
+end</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def hanoi(n, A, B, C):
+    if n == 1:
+        print(f"Chuyen dia tu {A} sang {C}")
+        return
+    # Chuyen n-1 dia tu A sang B
+    hanoi(n - 1, A, C, B)
+    # Chuyen dia lon nhat tu A sang C
+    print(f"Chuyen dia tu {A} sang {C}")
+    # Chuyen n-1 dia tu B sang C
+    hanoi(n - 1, B, A, C)
+
+# Kiem tra voi 3 dia
+hanoi(3, 'A', 'B', 'C')</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. QUY HOACH DONG -->
+            <section id="quy-hoach-dong" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-indigo-500">
+                    <h2 class="text-2xl font-bold text-indigo-600 mt-0">2. Quy Hoạch Động (Dynamic Programming)</h2>
+                    
+                    <div class="concept-box border-l-indigo-500 bg-indigo-50">
+                        <h3 class="mt-0 text-indigo-800">Khái niệm & Nguyên tắc (Theo slide 5-QuyHoachDong)</h3>
+                        <p><strong>Khái niệm:</strong> Phương pháp giải quyết bài toán bằng cách chia thành nhiều bài toán con, áp dụng khi các bài toán con <strong>không độc lập</strong> (có các bài toán con chung).</p>
+                        <p class="mt-2"><strong>Nguyên tắc hoạt động:</strong></p>
+                        <ul class="list-disc pl-5 mt-1">
+                            <li><strong>Khác với Chia để trị:</strong> Mỗi bài toán con được giải quyết một lần và ghi kết quả vào một mảng, sau đó nếu gặp lại bài toán con đó chỉ lấy kết quả sử dụng.</li>
+                            <li><strong>Tiếp cận từ dưới lên (Bottom-up):</strong> Giải quyết bài toán con trước sau đó dựa trên các bài toán con đã giải quyết, giải quyết bài toán lớn sau.</li>
+                            <li><strong>Các bước thực hiện:</strong>
+                                <ol class="list-decimal pl-5">
+                                    <li>Xác định các tính chất của cấu trúc của giải pháp tối ưu.</li>
+                                    <li>Định nghĩa đệ quy giá trị của giải pháp tối ưu.</li>
+                                    <li>Tính giá trị của giải pháp tối ưu thông qua các trường hợp đơn giản (trường hợp dừng của đệ quy) và lần lên cho đến khi giải quyết được bài toán ban đầu.</li>
+                                    <li>Xây dựng giải pháp tối ưu đối với các thông tin vừa tính toán.</li>
+                                </ol>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Ví dụ 1 -->
+                    <div class="mb-10 p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 1: Xếp ba lô 0-1 (Knapsack)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Chọn các đồ vật (trọng lượng $w_i$, giá trị $b_i$) vào ba lô sức chứa $W$ để tổng giá trị lớn nhất.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Tạo bảng $v[0..n, 0..W]$ để lưu giá trị tối ưu.</li>
+                                    <li>Duyệt qua từng vật $k$ từ 1 đến $n$ và từng trọng lượng $w$ từ 1 đến $W$.</li>
+                                    <li>Nếu $w_k \le w$ (có thể chọn vật): $v[k,w] = \max(v[k-1,w], v[k-1,w-w_k] + b_k)$.
+                                    </li>
+                                    <li>Nếu $w_k > w$ (không thể chọn vật): $v[k,w] = v[k-1,w]$.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">for k from 1 to n do
+    for w from 1 to W do
+        if (w_k <= w) then 
+            v[k,w] = max(v[k-1,w], v[k-1,w-w_k] + b_k)
+        else 
+            v[k,w] = v[k-1,w]
+        endif
+    endfor
+endfor</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def knapsack(W, wt, val, n):
+    # Tao bang luu tru K[n+1][W+1]
+    K = [[0 for x in range(W + 1)] for x in range(n + 1)]
+
+    for i in range(n + 1):
+        for w in range(W + 1):
+            if i == 0 or w == 0:
+                K[i][w] = 0
+            elif wt[i-1] <= w:
+                # Max giua lay va khong lay vat thu i
+                K[i][w] = max(val[i-1] + K[i-1][w-wt[i-1]], K[i-1][w])
+            else:
+                K[i][w] = K[i-1][w]
+
+    return K[n][W]
+
+# Kiem tra
+val = [60, 100, 120]
+wt = [10, 20, 30]
+W = 50
+print(knapsack(W, wt, val, len(val))) # Output: 220</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví dụ 2 -->
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 2: Dãy con chung dài nhất (LCS)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Tìm độ dài dãy con chung dài nhất của 2 chuỗi X và Y.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Tạo bảng $L[m+1][n+1]$.</li>
+                                    <li>Duyệt $i$ từ 0 đến $m$, $j$ từ 0 đến $n$.</li>
+                                    <li>Nếu $X[i-1] == Y[j-1]$ (ký tự giống nhau): Cộng 1 vào kết quả chéo trước đó ($L[i][j] = 1 + L[i-1][j-1]$).</li>
+                                    <li>Nếu khác nhau: Lấy max của ô bên trái hoặc ô bên trên ($L[i][j] = \max(L[i-1][j], L[i][j-1])$).</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">LCS-Length(X, Y)
+    m = length(X)
+    n = length(Y)
+    for i = 0 to m do c[i,0] = 0
+    for j = 0 to n do c[0,j] = 0
+    for i = 1 to m do
+        for j = 1 to n do
+            if (x[i] == y[j]) then 
+                c[i,j] = c[i-1,j-1] + 1
+            else 
+                c[i,j] = max(c[i-1,j], c[i,j-1])
+            endif
+        endfor
+    endfor
+    return c</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def lcs(X, Y):
+    n = len(X)
+    m = len(Y)
+    c = [[0] * (m + 1) for i in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if X[i-1] == Y[j-1]:
+                c[i][j] = c[i-1][j-1] + 1
+            else:
+                c[i][j] = max(c[i-1][j], c[i][j-1])
+    return c[n][m]
+
+print(lcs("ABCBDAB", "BDCABA")) # Output: 4 (BCBA)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. THAM LAM -->
+            <section id="tham-lam" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-green-500">
+                    <h2 class="text-2xl font-bold text-green-600 mt-0">3. Tham Lam (Greedy)</h2>
+                    
+                    <div class="concept-box border-l-green-500 bg-green-50">
+                        <h3 class="mt-0 text-green-800">Khái niệm & Nguyên tắc (Theo slide 6-TT ThamLam)</h3>
+                        <p><strong>Khái niệm:</strong> Thuật toán xác định giải pháp sau một dãy liên tiếp các lựa chọn. Mỗi bước quyết định, lựa chọn dường như tốt nhất ở bước đó sẽ được chọn.</p>
+                        <p class="mt-2"><strong>Nguyên tắc hoạt động:</strong></p>
+                        <ul class="list-disc pl-5 mt-1">
+                            <li>Tối ưu từng bước -> tối ưu toàn cục.</li>
+                            <li>Chỉ giải quyết một bài toán con. Không xét tất cả các bài toán con.</li>
+                            <li>Xây dựng giải pháp từng bước một:
+                                <ul class="list-decimal pl-5">
+                                    <li>Ở mỗi bước, thực hiện sự chọn lựa tốt nhất tại thời điểm đó (giải pháp cục bộ).</li>
+                                    <li>Không có giải pháp tổng thể.</li>
+                                </ul>
+                            </li>
+                            <li>Không quay lại xem xét quyết định đã chọn lựa.</li>
+                            <li>Hy vọng kết quả thu được là giải pháp tối ưu.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ví dụ 1 -->
+                    <div class="mb-10 p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 1: Đổi tiền (Coin Change)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Đổi số tiền $S$ dùng ít tờ tiền nhất (Hệ thống tiền tệ: 1, 5, 10, 20, 50).</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li><strong>Chọn lựa tham lam:</strong> Ở mỗi bước, chọn tờ giấy tiền có mệnh giá cao nhất có thể mà không vượt quá tổng số tiền cần đổi.</li>
+                                    <li>Lặp lại cho đến khi tổng số tiền cần đổi bằng 0.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">doitien(S)
+    F = {}
+    if (S >= 50) then
+        F = F U {(S div 50) tờ mệnh giá 50}
+        S = S mod 50
+    endif
+    if (S >= 20) then
+        F = F U {(S div 20) tờ mệnh giá 20}
+        S = S mod 20
+    endif
+    if (S >= 10) then
+        F = F U {(S div 10) tờ mệnh giá 10}
+        S = S mod 10
+    endif
+    // tương tự cho 5, 2, 1
+    return F
+end</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def coin_change(coins, S):
+    coins.sort(reverse=True) # Sap xep giam dan
+    ans = []
+    for coin in coins:
+        while S >= coin:
+            S -= coin
+            ans.append(coin)
+    return ans
+
+print(coin_change([1, 5, 10, 20, 50], 98))
+# Output: [50, 20, 20, 5, 1, 1, 1]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví dụ 2 -->
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 2: Cây khung nhỏ nhất (Prim Algorithm)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Tìm cây khung nối tất cả đỉnh với tổng trọng số nhỏ nhất.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li><strong>Chọn lựa tham lam:</strong> Ở mỗi bước, cạnh hợp lệ được thêm vào tập $A$ (tập cạnh cây khung) là cạnh có trọng số thấp nhất nối cây và đỉnh không thuộc cây.</li>
+                                    <li>Ban đầu, cây chỉ chứa một đỉnh $r$ bất kỳ.</li>
+                                    <li>Ở mỗi bước, chọn cạnh $(u,v)$ - với $u$ thuộc cây và $v$ không thuộc cây - có trọng số nhỏ nhất.</li>
+                                    <li>Thêm $v$ vào cây và nối $u$ và $v$. Lặp lại đến khi đủ đỉnh.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">Prim(V, E, w, r)
+    A = {}
+    Va = {r}
+    L = edges connected to r
+    while (|Va| < |V|) do
+        Select min weight edge (u,v) from L with u in Va
+        if (v not in Va) then
+            A = A U {(u,v)}
+            Va = Va U {v}
+            Add edges connected to v to L
+        endif
+    endwhile
+    return A</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">import heapq
+
+def prim(graph, start_node):
+    mst = []
+    visited = set([start_node])
+    edges = [
+        (cost, start_node, to)
+        for to, cost in graph[start_node].items()
+    ]
+    heapq.heapify(edges)
+
+    while edges:
+        cost, frm, to = heapq.heappop(edges)
+        if to not in visited:
+            visited.add(to)
+            mst.append((frm, to, cost))
+            for to_next, cost2 in graph[to].items():
+                if to_next not in visited:
+                    heapq.heappush(edges, (cost2, to, to_next))
+    return mst</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. QUAY LUI -->
+            <section id="quay-lui" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-pink-500">
+                    <h2 class="text-2xl font-bold text-pink-600 mt-0">4. Quay Lui (Backtracking)</h2>
+                    
+                    <div class="concept-box border-l-pink-500 bg-pink-50">
+                        <h3 class="mt-0 text-pink-800">Khái niệm & Nguyên tắc (Theo slide 7-QuayLui)</h3>
+                        <p><strong>Khái niệm:</strong> Tìm kiếm vết cạn trong một không gian trạng thái của bài toán. Các giải pháp của bài toán được biểu diễn bởi một không gian trạng thái (cụ thể là một cây).</p>
+                        <p class="mt-2"><strong>Nguyên tắc hoạt động:</strong></p>
+                        <ul class="list-disc pl-5 mt-1">
+                            <li>Giải pháp được xây dựng từng thành phần ở mỗi bước.</li>
+                            <li>Tìm kiếm vét cạn tất cả các giải pháp có thể trên cây không gian trạng thái.</li>
+                            <li><strong>Tỉa bớt các thành phần không đưa đến giải pháp:</strong> Chỉ những giải pháp từng phần có triển vọng được sử dụng.</li>
+                            <li>Nếu tất cả các giá trị của một thành phần không dẫn đến một giải pháp từng phần có triển vọng thì <strong>quay lui</strong> thành phần trước và thử giá trị khác.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ví dụ 1 -->
+                    <div class="mb-10 p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 1: Xếp N Hậu (N-Queens)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Đặt $n$ hậu lên bàn cờ $n \times n$ sao cho không ăn nhau.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Biểu diễn giải pháp: véc-tơ $S = (S_1, S_2, ..., S_n)$ với $S_k$ là cột mà con hậu $k$ được đặt trên đó (hàng $k$).</li>
+                                    <li><strong>Điều kiện tiếp tục (Triển vọng):</strong> Giải pháp từng phần $S = (S_1, ..., S_k)$ phải thoả mãn ràng buộc bài toán:
+                                        <ul>
+                                            <li>Mỗi cột chứa đúng một con hậu: $S_k \ne S_i$ với mọi $i < k$.</li>
+                                            <li>Mỗi đường chéo chứa một con hậu: $|k-i| \ne |S_k - S_i|$ với mọi $i < k$.</li>
+                                        </ul>
+                                    </li>
+                                    <li>Nếu $k=n$, in ra giải pháp. Nếu không, thử đặt hậu tiếp theo. Nếu không đặt được, quay lui.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">xephau(k)
+    if (k = n+1) then print(s[1..n])
+    else
+        for i from 1 to n do
+            s[k] = i
+            if (trienvong(s[1..k])) then
+                xephau(k+1)
+            endif
+        endfor
+    endif
+end</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def is_safe(board, row, col, n):
+    # Kiem tra cot va duong cheo
+    for i in range(row):
+        if board[i] == col or \
+           abs(row - i) == abs(col - board[i]):
+            return False
+    return True
+
+def solve(board, row, n):
+    if row == n:
+        print(board) # In ket qua
+        return
+    for col in range(n):
+        if is_safe(board, row, col, n):
+            board[row] = col
+            solve(board, row + 1, n)
+            # Backtrack tu dong (do board[row] se duoc ghi de o vong lap sau)
+
+n = 4
+solve([0]*n, 0, n)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví dụ 2 -->
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 2: Tìm đường mê cung (Maze)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Tìm đường đi từ ô (1,1) đến ô (n,n) trong mê cung $n \times n$.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Biểu diễn giải pháp: véc-tơ $s = (s_1, ..., s_m)$ với $s_k$ là ô đi đến ở bước $k$.</li>
+                                    <li><strong>Điều kiện tiếp tục:</strong>
+                                        <ul>
+                                            <li>Ô đi đến phải rỗng ($M[s_k] = 0$).</li>
+                                            <li>Chưa đi qua ô này trước đó.</li>
+                                            <li>Là ô kề của ô trước đó.</li>
+                                        </ul>
+                                    </li>
+                                    <li>Thử đi 4 hướng (Lên, Xuống, Trái, Phải). Nếu không đi được, quay lui.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">SolveMaze(k)
+    if (s[k-1] == Destination) then return True
+    // Try 4 directions
+    for each direction in {up, down, left, right} do
+        Update s[k] based on direction
+        if (IsValid(s[k])) then
+            if (SolveMaze(k+1)) return True
+        endif
+    endfor
+    return False</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def solve_maze(maze, x, y, sol, N):
+    if x == N - 1 and y == N - 1: # Dich
+        sol[x][y] = 1
+        return True
+    if x >= 0 and x < N and y >= 0 and y < N and maze[x][y] == 1:
+        sol[x][y] = 1
+        # Di xuong
+        if solve_maze(maze, x + 1, y, sol, N): return True
+        # Di sang phai
+        if solve_maze(maze, x, y + 1, sol, N): return True
+        sol[x][y] = 0 # Backtrack
+        return False
+    return False</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. CHIA DE TRI -->
+            <section id="chia-de-tri" class="mb-16 scroll-mt-20">
+                <div class="card border-t-4 border-orange-500">
+                    <h2 class="text-2xl font-bold text-orange-600 mt-0">5. Chia Để Trị (Divide & Conquer)</h2>
+                    
+                    <div class="concept-box border-l-orange-500 bg-orange-50">
+                        <h3 class="mt-0 text-orange-800">Khái niệm & Nguyên tắc (Theo slide 4-ChiaDeTri)</h3>
+                        <p><strong>Khái niệm:</strong> Nhiều thuật toán có cấu trúc đệ quy. Để giải quyết vấn đề đặt ra, thuật toán gọi lại chính nó để giải quyết các vấn đề con có kích thước nhỏ hơn, cuối cùng kết hợp các kết quả thu được giải pháp.</p>
+                        <p class="mt-2"><strong>Nguyên tắc hoạt động (Gồm 3 bước):</strong></p>
+                        <ul class="list-disc pl-5 mt-1">
+                            <li><strong>Chia (Divide):</strong> chia vấn đề thành các vấn đề con.</li>
+                            <li><strong>Trị (Conquer):</strong> giải quyết các vấn đề con một cách đệ quy, nếu vấn đề con có kích thước đủ nhỏ thì giải quyết trực tiếp.</li>
+                            <li><strong>Kết hợp (Combine):</strong> các kết quả của các vấn đề con là giải pháp cho vấn đề đặt ra.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ví dụ 1 -->
+                    <div class="mb-10 p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 1: Sắp xếp nhanh (Quicksort)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Sắp xếp danh sách $A$ tăng dần.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Chọn một phần tử $x$ trong danh sách $A$ làm chốt (pivot).</li>
+                                    <li><strong>Chia:</strong> Chia danh sách $A$ thành $A_1, A_2, A_3$ sao cho các phần tử của $A_1 < x$, $A_2 = x$, và $A_3 > x$.</li>
+                                    <li><strong>Trị:</strong> Gọi đệ quy QuickSort cho $A_1$ và $A_3$.</li>
+                                    <li><strong>Kết hợp:</strong> Kết quả là danh sách nối tiếp của $A_1, A_2, A_3$.</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">quicksort(A)
+begin
+    if (n=1) then return (A)
+    else
+        Chọn x thuộc A
+        Chia A thành A1 (<x), A2 (=x), A3 (>x)
+        return (quicksort(A1), A2, quicksort(A3))
+    endif
+end</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def quicksort(arr):
+    if len(arr) <= 1: return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+print(quicksort([3,6,8,10,1,2,1]))</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví dụ 2 -->
+                    <div class="p-4 border rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">Ví dụ 2: Tìm giá trị lớn nhất và nhỏ nhất (Min-Max)</h3>
+                        <p class="mb-4 text-gray-600 italic">Bài toán: Tìm max và min trong danh sách $A$.</p>
+                        
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Các bước thực hiện</h4>
+                                <ol class="step-list text-sm">
+                                    <li>Nếu danh sách có 1 phần tử: $max=min=A[0]$.</li>
+                                    <li>Nếu danh sách có 2 phần tử: so sánh trực tiếp để tìm max, min.</li>
+                                    <li>Nếu lớn hơn 2: Chia đôi danh sách.
+                                        <br>-> Gọi đệ quy tìm (max1, min1) nửa trái.
+                                        <br>-> Gọi đệ quy tìm (max2, min2) nửa phải.
+                                        <br>-> Kết hợp: Max = max(max1, max2), Min = min(min1, min2).</li>
+                                </ol>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2 mt-6">Mã giả</h4>
+                                <pre><code class="language-plaintext">MaxMin(A, x, y)
+    if (y - x <= 1) then
+        return (max(A[x], A[y]), min(A[x], A[y]))
+    else
+        mid = (x + y) / 2
+        (max1, min1) = MaxMin(A, x, mid)
+        (max2, min2) = MaxMin(A, mid + 1, y)
+        return (max(max1, max2), min(min1, min2))
+    endif</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase text-gray-500 mb-2">Python Code</h4>
+                                <pre><code class="language-python">def find_min_max(arr, low, high):
+    if high - low <= 1: # 1 hoac 2 phan tu
+        return (max(arr[low], arr[high]), min(arr[low], arr[high]))
+    
+    mid = (low + high) // 2
+    max1, min1 = find_min_max(arr, low, mid)
+    max2, min2 = find_min_max(arr, mid + 1, high)
+    
+    return (max(max1, max2), min(min1, min2))</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TONG HOP -->
+            <section id="tong-hop" class="mb-20 scroll-mt-20">
+                <div class="card bg-slate-900 border-t-8 border-yellow-400 text-white">
+                    <h2 class="text-2xl font-bold text-yellow-400 mt-0 border-gray-700">Tổng Hợp & So Sánh</h2>
+                    
+                    <div class="overflow-x-auto rounded-lg border border-gray-700">
+                        <table class="w-full text-sm text-left text-gray-300">
+                            <thead class="text-xs text-gray-100 uppercase bg-slate-800">
+                                <tr>
+                                    <th class="px-4 py-3">Thuật toán</th>
+                                    <th class="px-4 py-3">Đặc điểm nhận dạng</th>
+                                    <th class="px-4 py-3">Ưu điểm</th>
+                                    <th class="px-4 py-3">Nhược điểm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-700 bg-slate-800/50">
+                                    <td class="px-4 py-3 font-bold text-indigo-400">Quy hoạch động</td>
+                                    <td class="px-4 py-3">Bài toán tối ưu, bài toán con gối nhau (trùng lặp).</td>
+                                    <td class="px-4 py-3">Tối ưu thời gian (không tính lại).</td>
+                                    <td class="px-4 py-3">Tốn bộ nhớ lưu bảng.</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="px-4 py-3 font-bold text-green-400">Tham lam</td>
+                                    <td class="px-4 py-3">Cần giải nhanh, chấp nhận rủi ro. Chọn tốt nhất cục bộ.</td>
+                                    <td class="px-4 py-3">Cài đặt đơn giản, chạy rất nhanh.</td>
+                                    <td class="px-4 py-3">Không phải lúc nào cũng ra tối ưu (ví dụ đổi tiền hệ số lạ).</td>
+                                </tr>
+                                <tr class="border-b border-gray-700 bg-slate-800/50">
+                                    <td class="px-4 py-3 font-bold text-pink-400">Quay lui</td>
+                                    <td class="px-4 py-3">Liệt kê cấu hình, không gian tìm kiếm nhỏ.</td>
+                                    <td class="px-4 py-3">Tìm được tất cả nghiệm.</td>
+                                    <td class="px-4 py-3">Rất chậm (Hàm mũ), dễ quá thời gian.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-bold text-orange-400">Chia để trị</td>
+                                    <td class="px-4 py-3">Bài toán con độc lập (vd: Sort).</td>
+                                    <td class="px-4 py-3">Hiệu quả, dễ song song hóa.</td>
+                                    <td class="px-4 py-3">Tốn bộ nhớ Stack cho đệ quy.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8 bg-slate-800 p-6 rounded-lg border border-slate-700">
+                        <h3 class="text-xl font-bold text-yellow-400 mt-0 mb-4">💡 Mẹo Thi Cử</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-gray-300">
+                            <li><strong class="text-white">Bài toán tối ưu (Min/Max):</strong> Thử <em>Tham lam</em> trước (vì dễ) -> Nếu tìm được phản ví dụ -> Chuyển sang <em>Quy hoạch động</em>.</li>
+                            <li><strong class="text-white">Bài toán đếm số cách/liệt kê:</strong> Dùng <em>Quay lui</em>. Nhớ thêm điều kiện cắt tỉa (branch and bound) để code chạy nhanh hơn.</li>
+                            <li><strong class="text-white">Bài toán sắp xếp/tìm kiếm trên tập lớn:</strong> Nghĩ ngay đến <em>Chia để trị</em> (QuickSort, Binary Search).</li>
+                            <li><strong class="text-white">Tối ưu bộ nhớ QHĐ:</strong> Nếu công thức truy hồi chỉ phụ thuộc vào hàng trước đó (ví dụ $F[i]$ chỉ cần $F[i-1]$), đừng lưu cả bảng 2 chiều, chỉ cần lưu 2 biến hoặc 1 mảng 1 chiều.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        hljs.highlightAll();
+        
+        // Active link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLi = document.querySelectorAll('.sidebar ul li a');
+
+        window.onscroll = () => {
+            var current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLi.forEach((li) => {
+                li.classList.remove("active");
+                if (li.getAttribute("href").includes(current)) {
+                    li.classList.add("active");
+                }
+            });
+        };
+    </script>
+</body>
+</html>
